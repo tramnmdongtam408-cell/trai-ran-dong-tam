@@ -6,7 +6,7 @@ import { base, siteUrl } from '../lib/paths.mjs';
 export const metadata = {
   title: { default: 'Trại rắn Đồng Tâm', template: '%s | Trại rắn Đồng Tâm' },
   description: 'Một ngày gần hơn với thiên nhiên tại Trại rắn Đồng Tâm.',
-  robots: { index: false, follow: false },
+  robots: { index: process.env.SITE_INDEXABLE === '1', follow: process.env.SITE_INDEXABLE === '1' },
 };
 export default function RootLayout({ children }) {
   const imports = { imports: { three: siteUrl('/assets/vendor/three.module.js'), 'three/addons/': siteUrl('/assets/vendor/'), 'three/addons/controls/OrbitControls.js': siteUrl('/assets/vendor/OrbitControls.js') } };

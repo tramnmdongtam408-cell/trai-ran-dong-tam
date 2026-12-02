@@ -2,9 +2,9 @@
 
 Website React/Next.js, nội dung tiếng Việt và CMS quản trị bài viết, sản phẩm, động vật, danh mục, trang nội dung, ảnh bìa và thông tin liên hệ.
 
-- Website: **https://codeezforme.github.io/trai-ran-dong-tam/**
-- CMS: **https://trai-ran-dong-tam.vercel.app/admin/**
-- Repo: [CodeEzforme/trai-ran-dong-tam](https://github.com/CodeEzforme/trai-ran-dong-tam)
+- Website: **https://trairandongtam.vn/**
+- CMS: **https://trairandongtam.vn/admin/**
+- Repo: [tramnmdongtam408-cell/trai-ran-dong-tam](https://github.com/tramnmdongtam408-cell/trai-ran-dong-tam)
 - Hướng dẫn quản trị: [docs/CMS.md](docs/CMS.md)
 
 ## Công nghệ

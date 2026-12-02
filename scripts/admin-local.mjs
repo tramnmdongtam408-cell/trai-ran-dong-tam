@@ -7,7 +7,7 @@ const root=path.resolve('out'),base=(process.env.NEXT_PUBLIC_BASE_PATH||'').repl
 const types={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.json':'application/json; charset=utf-8','.svg':'image/svg+xml','.webp':'image/webp','.png':'image/png','.jpg':'image/jpeg','.avif':'image/avif','.ttf':'font/ttf','.glb':'model/gltf-binary'};
 http.createServer(async(req,res)=>{
  try{
-  const url=new URL(req.url,`http://127.0.0.1:${port}`);
+  const url=new URL(req.url,process.env.CMS_ORIGIN||`http://127.0.0.1:${port}`);
   if(url.pathname.startsWith(base+'/api/cms/')){
     const request=new Request(url,{method:req.method,headers:req.headers,...(req.method==='POST'?{body:Readable.toWeb(req),duplex:'half'}:{})});
     const response=await handleCMS(request);res.writeHead(response.status,Object.fromEntries(response.headers));return res.end(Buffer.from(await response.arrayBuffer()));

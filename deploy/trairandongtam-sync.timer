@@ -1,0 +1,10 @@
+[Unit]
+Description=Check for Trai Ran Dong Tam content changes
+
+[Timer]
+OnBootSec=2min
+OnUnitActiveSec=5min
+Unit=trairandongtam-sync.service
+
+[Install]
+WantedBy=timers.target

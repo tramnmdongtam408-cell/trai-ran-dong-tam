@@ -1,8 +1,9 @@
 # Hosting và đăng nhập Admin
 
-- Website GitHub Pages: https://codeezforme.github.io/trai-ran-dong-tam/
-- Website trên Vercel: https://trai-ran-dong-tam.vercel.app/
-- Đăng nhập quản trị: https://trai-ran-dong-tam.vercel.app/admin/
+- Website chính trên VPS: https://trairandongtam.vn/
+- Đăng nhập quản trị trên VPS: https://trairandongtam.vn/admin/
+- Kho nội dung: https://github.com/tramnmdongtam408-cell/trai-ran-dong-tam
+- Website Vercel cũ: https://trai-ran-dong-tam.vercel.app/
 - Vercel project: `birbirthday-bao-na/trai-ran-dong-tam`.
 
 Trang `/admin/` trên GitHub Pages chuyển sang trang quản trị Vercel. Website tĩnh vẫn được GitHub Actions build và triển khai như trước. Vercel được liên kết với cùng repository để tự triển khai khi nhánh `main` thay đổi.

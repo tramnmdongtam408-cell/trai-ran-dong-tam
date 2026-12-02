@@ -1,8 +1,8 @@
 # Quản trị website Đồng Tâm
 
-Website: https://codeezforme.github.io/trai-ran-dong-tam/
+Website: https://trairandongtam.vn/
 
-CMS: https://trai-ran-dong-tam.vercel.app/admin/
+CMS: https://trairandongtam.vn/admin/
 
 ## Đăng nhập quản trị
 

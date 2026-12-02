@@ -1,0 +1,22 @@
+[Unit]
+Description=Trai Ran Dong Tam CMS API
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=dongtam
+Group=dongtam
+WorkingDirectory=/srv/trairandongtam/source
+Environment=PORT=3004
+Environment=CMS_ORIGIN=https://trairandongtam.vn
+ExecStart=/usr/local/bin/node --env-file=/srv/trairandongtam/source/.env.admin.local scripts/admin-local.mjs
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+ReadOnlyPaths=/srv/trairandongtam
+
+[Install]
+WantedBy=multi-user.target

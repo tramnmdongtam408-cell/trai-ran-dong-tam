@@ -5,7 +5,7 @@ import {content,renderDocument} from '../lib/content.mjs';
 import {navigationFor,collectionFor} from '../lib/structure.mjs';
 import {publishedVideos,videoSource} from '../lib/video.mjs';
 test('requested menu hierarchy and marked removals survive public rendering',()=>{
- const nav=navigationFor(content);assert.deepEqual(nav.map(s=>s.label),['Trang chủ','Giới thiệu','Nghiên cứu khoa học','Điều trị rắn cắn','Công tác bảo tồn','Sản phẩm','Du lịch sinh thái','Tin tức','Tuyển dụng']);
+ const nav=navigationFor(content);assert.deepEqual(nav.map(s=>s.id),['home','about','research','treatment','herbs','products','tourism','news','careers']);
  const departments=nav[1].children.find(c=>c.id==='about-organization').children;for(const id of ['about-directors','about-administration','about-tourism','about-aquaculture','about-factory'])assert(departments.some(d=>d.id===id));
  for(const [path,removed]of [['/bang-gia-dich-vu/','service-note'],['/dieu-tri-ran-can/','Liên hệ trung tâm'],['/vuon-thuoc-nam/','06-nhom-cay-thuoc']])assert(!renderDocument(content.documents.find(d=>d.path===path)).includes(removed));
 });

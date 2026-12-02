@@ -1,0 +1,8 @@
+[Unit]
+Description=Refresh Trai Ran Dong Tam site from GitHub
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/trairandongtam-sync

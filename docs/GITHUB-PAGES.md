@@ -1,8 +1,8 @@
 # Triển khai lâu dài bằng GitHub Pages
 
-- Repository: https://github.com/CodeEzforme/trai-ran-dong-tam
-- Website: https://codeezforme.github.io/trai-ran-dong-tam/
-- Workflow: https://github.com/CodeEzforme/trai-ran-dong-tam/actions/workflows/pages.yml
+- Repository: https://github.com/tramnmdongtam408-cell/trai-ran-dong-tam
+- Website chính: https://trairandongtam.vn/
+- Workflow: https://github.com/tramnmdongtam408-cell/trai-ran-dong-tam/actions/workflows/pages.yml
 
 GitHub Pages lưu bản website trên tài khoản GitHub của chủ dự án. Bản này không dùng cơ chế demo 60 phút của Vercel Drop hoặc Netlify Drop.
 
@@ -24,7 +24,7 @@ git push origin main
 
 Người quản lý có thể cập nhật nội dung tại `/admin/` bằng CMS. Xem [hướng dẫn CMS](CMS.md). CMS tạo commit trên cùng nhánh và kích hoạt workflow tương tự khi đẩy mã nguồn.
 
-Trang admin trên Pages chuyển sang `https://trai-ran-dong-tam.vercel.app/admin/` để xác thực tài khoản/mật khẩu bằng máy chủ. Biến `NEXT_PUBLIC_ADMIN_URL` chỉ được đặt ở build Pages; Vercel build ở đường dẫn gốc và cung cấp API phiên riêng.
+Trang admin trên Pages chuyển sang `https://trairandongtam.vn/admin/` để xác thực tài khoản/mật khẩu bằng VPS. Biến `NEXT_PUBLIC_ADMIN_URL` chỉ được đặt ở build Pages.
 
 ## Kiểm tra đã chuẩn bị
 
