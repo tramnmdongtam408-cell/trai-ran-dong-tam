@@ -5,6 +5,7 @@ Website React/Next.js, nội dung tiếng Việt và CMS quản trị bài viế
 - Website: **https://trairandongtam.vn/**
 - CMS: **https://trairandongtam.vn/admin/**
 - Repo: [tramnmdongtam408-cell/trai-ran-dong-tam](https://github.com/tramnmdongtam408-cell/trai-ran-dong-tam)
+- Quản lý GitHub và CMS: [docs/GITHUB-MANAGEMENT.md](docs/GITHUB-MANAGEMENT.md)
 - Hướng dẫn quản trị: [docs/CMS.md](docs/CMS.md)
 
 ## Công nghệ
