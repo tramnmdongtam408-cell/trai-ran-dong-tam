@@ -10,7 +10,7 @@ Website React/Next.js, nội dung tiếng Việt và CMS quản trị bài viế
 
 ## Công nghệ
 
-Next.js 16.4.5 App Router, React 19.3.1, CSS responsive. Next.js xuất HTML cho từng trang; GitHub Pages và Vercel phục vụ website, tự build sau mỗi commit. React điều khiển slideshow, menu, tìm kiếm, hộp thoại và toàn bộ CMS. Liên kết giữa các trang dùng điều hướng trình duyệt để giữ hoạt động các tương tác nội dung đã nhập, lịch sử và native View Transitions.
+Next.js 16.4.5 App Router, React 19.3.1, CSS responsive. Next.js xuất HTML cho từng trang; VPS phục vụ website chính và GitHub Pages phục vụ bản phụ. Hai nơi tự build sau mỗi commit. React điều khiển slideshow, menu, tìm kiếm, hộp thoại và toàn bộ CMS. Liên kết giữa các trang dùng điều hướng trình duyệt để giữ hoạt động các tương tác nội dung đã nhập, lịch sử và native View Transitions.
 
 Giữ các đường dẫn cũ, nội dung và ảnh do chủ dự án đã lưu qua CMS. Bản ngày 05/11/2026 có 227 đường dẫn công khai và `/admin/`, giữ 6 ảnh vườn thuốc và 3 ảnh điều trị. Menu theo sơ đồ mới gồm Trang chủ, Giới thiệu, Nghiên cứu khoa học, Du lịch sinh thái, Sản phẩm, Vườn thuốc nam, Tin tức, Tuyển dụng. Các nhánh cho phép thêm bài từ CMS. Gỡ khu 3D lỗi khỏi giao diện. Xem [sơ đồ và thay đổi trang chủ](docs/SITEMAP-2026-11.md).
 
@@ -40,9 +40,9 @@ Build xuất vào `out/`. Preview ở `http://localhost:3001`. Để kiểm tra 
 
 `content/content.json` là nguồn nội dung duy nhất cho bản mới. Không chạy migration lại sau khi đã sửa nội dung bằng CMS.
 
-CMS đăng nhập bằng tài khoản/mật khẩu riêng, xác thực ở server với scrypt và cookie HttpOnly/Secure. Khóa GitHub nằm trong biến môi trường server, trình duyệt chỉ gọi API CMS. Xuất bản bằng một commit nguyên tử gồm JSON và ảnh; so sánh phiên bản và cập nhật ref không force để tránh ghi đè khi có người khác sửa. GitHub Actions và Vercel tự build sau commit. Xem [hướng dẫn CMS](docs/CMS.md) và [hosting admin](docs/ADMIN-HOSTING.md).
+CMS đăng nhập bằng tài khoản/mật khẩu riêng, xác thực ở server với scrypt và cookie HttpOnly/Secure. Khóa GitHub nằm trong biến môi trường server, trình duyệt chỉ gọi API CMS. Xuất bản bằng một commit nguyên tử gồm JSON và ảnh; so sánh phiên bản và cập nhật ref không force để tránh ghi đè khi có người khác sửa. GitHub Actions và VPS tự build sau commit. Xem [hướng dẫn CMS](docs/CMS.md) và [hosting admin](docs/ADMIN-HOSTING.md).
 
-Repo hiện công khai: nháp được loại khỏi website và chỉ mục, nhưng vẫn đọc được trong source GitHub. CMS hiện có một tài khoản Admin, chưa có luồng duyệt nhiều cấp hay phân vai. API xác thực chạy trên Vercel Functions; website công khai vẫn hoạt động trên GitHub Pages.
+Repo hiện công khai: nháp được loại khỏi website và chỉ mục, nhưng vẫn đọc được trong source GitHub. CMS hiện có một tài khoản Admin, chưa có luồng duyệt nhiều cấp hay phân vai. API xác thực chạy trên VPS; website công khai còn có bản phụ trên GitHub Pages.
 
 ## Cấu trúc
 
@@ -73,6 +73,6 @@ Trình soạn thảo dùng DOMPurify ở client và sanitize-html khi build. Cá
 
 ## Bản cũ
 
-Python generator và snapshot WordPress vẫn được giữ để đối chiếu/migration, không chạy trong pipeline Next.js. `scripts/migrate-next.py` chỉ nhập dữ liệu một lần và từ chối ghi đè CMS hiện có. Dữ liệu nguồn/giấy phép được ghi ở `docs/MIGRATION.md`, các skill tại `docs/SKILLS.md`. Bản mới không thay đổi website WordPress ở tên miền `trairandongtam.vn`.
+Python generator và snapshot WordPress vẫn được giữ để đối chiếu/migration, không chạy trong pipeline Next.js. `scripts/migrate-next.py` chỉ nhập dữ liệu một lần và từ chối ghi đè CMS hiện có. Dữ liệu nguồn/giấy phép được ghi ở `docs/MIGRATION.md`, các skill tại `docs/SKILLS.md`. Bản mới đang phục vụ tên miền `trairandongtam.vn` từ VPS.
 
 Theo yêu cầu cuối cùng, trang chủ và `/contact/` hiển thị **trairandongtam408@gmail.com** cùng nút **Soạn thư trên Gmail**. Khách tự viết và gửi thư trong Gmail hoặc ứng dụng email của mình. Không cần cấu hình máy chủ gửi mail, dịch vụ trung gian hoặc mật khẩu Gmail. Xem [liên hệ email](docs/CONTACT-EMAIL.md).

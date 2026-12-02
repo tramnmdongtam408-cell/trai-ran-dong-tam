@@ -12,7 +12,7 @@ Phiên được giữ khi tải lại trang trong thời hạn 8 giờ. Chọn *
 
 Mật khẩu được kiểm tra ở máy chủ; cookie phiên dùng HttpOnly và Secure. Trình duyệt không giữ khóa GitHub trong localStorage, sessionStorage hay cookie. Người quản lý không cần nhập khóa GitHub để sử dụng CMS.
 
-Nội dung vẫn lưu trong GitHub; phần máy chủ xác thực và kết nối kho nội dung chạy trên Vercel. Xem [cấu hình hosting và đổi mật khẩu](ADMIN-HOSTING.md) khi cần. Hệ thống hiện có một tài khoản quản trị, chưa có chức năng tạo nhiều tài khoản hay phân vai.
+Nội dung vẫn lưu trong GitHub; phần máy chủ xác thực và kết nối kho nội dung chính chạy trên VPS. Xem [cấu hình hosting và đổi mật khẩu](ADMIN-HOSTING.md) khi cần. Hệ thống hiện có một tài khoản quản trị, chưa có chức năng tạo nhiều tài khoản hay phân vai.
 
 ## Bài viết, sản phẩm và trang
 
