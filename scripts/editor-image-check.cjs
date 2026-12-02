@@ -6,7 +6,7 @@ try{const page=await browser.newPage({viewport:{width:1440,height:1000}}),errors
  else if(endpoint==='login'){connected=true;result={user:{login:'Admin',name:'Admin'},csrf:'mock'};}
  else if(endpoint==='content')result={data,sha:'a'.repeat(40)};
  else if(endpoint==='media'){uploads++;result={receipt:'mock-upload-receipt'};}
- else if(endpoint==='publish'){saved=request.postDataJSON().data;data=saved;result={sha:'b'.repeat(40),commit:{sha:'c'.repeat(40),html_url:'https://github.com/CodeEzforme/trai-ran-dong-tam'}};}
+ else if(endpoint==='publish'){saved=request.postDataJSON().data;data=saved;result={sha:'b'.repeat(40),commit:{sha:'c'.repeat(40),html_url:'https://github.com/tramnmdongtam408-cell/trai-ran-dong-tam'}};}
  else if(endpoint==='deployment')result={run:null};else throw Error('Unexpected request '+endpoint);await route.fulfill({status,json:result});
  });
  await page.goto(root+'/admin/',{waitUntil:'networkidle'});await page.getByLabel('Tài khoản',{exact:true}).fill('Admin');await page.getByLabel('Mật khẩu',{exact:true}).fill('mock-ui-test');await page.getByRole('button',{name:'Đăng nhập',exact:true}).click();await page.waitForSelector('.cms-entry-title');

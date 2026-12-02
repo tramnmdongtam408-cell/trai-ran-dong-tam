@@ -24,6 +24,7 @@ mkdir -p "$release"
 cp -a out/. "$release/"
 ln -s "$release" "$base/current.next"
 mv -Tf "$base/current.next" "$base/current"
+systemctl restart trairandongtam-cms.service
 printf '%s\n' "$remote_sha" > "$base/.deployed-sha"
 
 find "$base/releases" -mindepth 1 -maxdepth 1 -type d -printf '%f\n' | sort -r | tail -n +4 | while read -r old; do

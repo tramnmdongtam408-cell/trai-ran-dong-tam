@@ -5,7 +5,7 @@ try{const page=await browser.newPage({viewport:{width:1440,height:1000}}),errors
  if(endpoint==='session'){status=connected?200:401;result=connected?{user:{login:'Admin',name:'Admin'},csrf:'mock'}:{error:'Login required'};}
  else if(endpoint==='login'){connected=true;result={user:{login:'Admin',name:'Admin'},csrf:'mock'};}
  else if(endpoint==='content')result={data,sha:'a'.repeat(40)};
- else if(endpoint==='publish'){saved=request.postDataJSON().data;result={sha:'b'.repeat(40),commit:{sha:'c'.repeat(40),html_url:'https://github.com/CodeEzforme/trai-ran-dong-tam'}};}
+ else if(endpoint==='publish'){saved=request.postDataJSON().data;result={sha:'b'.repeat(40),commit:{sha:'c'.repeat(40),html_url:'https://github.com/tramnmdongtam408-cell/trai-ran-dong-tam'}};}
  else if(endpoint==='deployment')result={run:null};else throw Error('Unexpected endpoint '+endpoint);
  await route.fulfill({status,json:result});
  });

@@ -10,7 +10,7 @@ const {chromium}=require('../.tools/node_modules/playwright');
    if(endpoint==='session'){status=connected?200:401;result=connected?{user:{login:'Admin',name:'Admin'},csrf:'mock-csrf'}:{error:'Vui lòng đăng nhập.'};}
    else if(endpoint==='login'){connected=true;result={user:{login:'Admin',name:'Admin'},csrf:'mock-csrf'};}
    else if(endpoint==='content')result={data,sha};
-   else if(endpoint==='publish'){const input=request.postDataJSON();data=input.data;saved=data;sha='b'.repeat(40);result={sha,commit:{sha:'c'.repeat(40),html_url:'https://github.com/CodeEzforme/trai-ran-dong-tam'}};}
+   else if(endpoint==='publish'){const input=request.postDataJSON();data=input.data;saved=data;sha='b'.repeat(40);result={sha,commit:{sha:'c'.repeat(40),html_url:'https://github.com/tramnmdongtam408-cell/trai-ran-dong-tam'}};}
    else if(endpoint==='deployment')result={run:null};
    else if(endpoint==='logout'){connected=false;result={ok:true};}
    else throw Error('Unexpected request '+endpoint);
