@@ -5,6 +5,8 @@ const limiter=loginLimiter();
 const headers={'Cache-Control':'no-store, private','X-Content-Type-Options':'nosniff','Vary':'Cookie'};
 const json=(data,status=200,extra={})=>Response.json(data,{status,headers:{...headers,...extra}});
 const publishBodyLimit=10*1024*1024;
+const mediaBodyLimit=10*1024*1024;
+const mediaBase64Limit=8*1024*1024;
 async function body(request,max=3500000){
   if(!request.headers.get('content-type')?.startsWith('application/json'))throw new Error('BAD_BODY');
   if(Number(request.headers.get('content-length'))>max)throw new Error('BODY_SIZE');
@@ -39,8 +41,8 @@ export function createCMSHandler({env=process.env,fetcher=globalThis.fetch,rateL
     try{
       if(route==='content'&&method==='GET') {const data=await api.load();return json({data,sha:api.sha});}
       if(route==='media'&&method==='POST'){
-        const input=await body(request);
-        if(!/^public\/assets\/images\/uploads\/[a-zA-Z0-9._-]+\.webp$/.test(input.path)||typeof input.base64!=='string'||input.base64.length>3200000||!/^[A-Za-z0-9+/]+={0,2}$/.test(input.base64))return json({error:'Ảnh tải lên không hợp lệ hoặc quá lớn.'},400);
+        const input=await body(request,mediaBodyLimit);
+        if(!/^public\/assets\/images\/uploads\/[a-zA-Z0-9._-]+\.webp$/.test(input.path)||typeof input.base64!=='string'||input.base64.length>mediaBase64Limit||!/^[A-Za-z0-9+/]+={0,2}$/.test(input.base64))return json({error:'Ảnh tải lên không hợp lệ hoặc quá lớn.'},400);
         const bytes=Buffer.from(input.base64,'base64');
         if(bytes.subarray(0,4).toString()!=='RIFF'||bytes.subarray(8,12).toString()!=='WEBP')return json({error:'Ảnh cần có định dạng WebP.'},400);
         const blob=await api.request(api.root+'/git/blobs',{method:'POST',body:{content:input.base64,encoding:'base64'}});

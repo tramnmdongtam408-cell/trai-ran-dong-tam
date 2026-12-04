@@ -55,3 +55,10 @@ test('publish accepts a growing CMS document and still rejects an oversized requ
  const rejected=await h(request('publish',{...options,body:{data:{},padding:'x'.repeat(10*1024*1024)}}));
  assert.equal(rejected.status,413);
 });
+test('media accepts a compressed image larger than the old request limit',async()=>{
+ const image=Buffer.concat([Buffer.from('RIFF0000WEBP'),Buffer.alloc(3_000_000)]).toString('base64');
+ let uploaded=false;
+ const h=handler(async(url,options)=>{uploaded=true;assert.equal(new URL(url).pathname.endsWith('/git/blobs'),true);assert.equal(JSON.parse(options.body).content.length,image.length);return Response.json({sha:'a'.repeat(40)});});
+ const s=await login(h),response=await h(request('media',{method:'POST',cookie:s.cookie,csrf:s.csrf,body:{path:'public/assets/images/uploads/large.webp',base64:image}}));
+ assert.equal(response.status,200);assert.equal(uploaded,true);
+});
