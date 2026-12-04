@@ -1406,8 +1406,9 @@
         "73"
       ],
       "section": "tourism",
-      "status": "published",
-      "date": "2026-11-25"
+      "status": "draft",
+      "date": "2026-11-25",
+      "deletedAt": "2026-12-04T09:20:46.469Z"
     },
     {
       "id": "entry-8ffcb0e1-0219-423e-9f0e-7ac09d4c8184",
