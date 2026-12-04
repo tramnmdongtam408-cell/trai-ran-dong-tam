@@ -487,8 +487,9 @@
         "78"
       ],
       "section": "tourism",
-      "status": "published",
-      "date": "2026-12-04"
+      "status": "draft",
+      "date": "2026-12-04",
+      "deletedAt": "2026-12-04T08:47:15.472Z"
     },
     {
       "id": "entry-7fa79051-22ee-4627-ab7a-ec0f18658090",
