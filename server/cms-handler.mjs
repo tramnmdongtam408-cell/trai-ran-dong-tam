@@ -4,6 +4,7 @@ import { validateContent } from '../lib/model.mjs';
 const limiter=loginLimiter();
 const headers={'Cache-Control':'no-store, private','X-Content-Type-Options':'nosniff','Vary':'Cookie'};
 const json=(data,status=200,extra={})=>Response.json(data,{status,headers:{...headers,...extra}});
+const publishBodyLimit=10*1024*1024;
 async function body(request,max=3500000){
   if(!request.headers.get('content-type')?.startsWith('application/json'))throw new Error('BAD_BODY');
   if(Number(request.headers.get('content-length'))>max)throw new Error('BODY_SIZE');
@@ -46,7 +47,7 @@ export function createCMSHandler({env=process.env,fetcher=globalThis.fetch,rateL
         return json({receipt:uploadReceipt(input.path,blob.sha,config,session)});
       }
       if(route==='publish'&&method==='POST'){
-        const input=await body(request);validateContent(input.data);
+        const input=await body(request,publishBodyLimit);validateContent(input.data);
         if(!/^[a-f0-9]{40}$/.test(input.sha)||!Array.isArray(input.uploads)||input.uploads.length>50)return json({error:'Dữ liệu xuất bản không hợp lệ.'},400);
         const uploads=input.uploads.map(r=>readUploadReceipt(r,config,session));
         if(uploads.some(r=>!r))return json({error:'Ảnh tải lên đã hết phiên. Hãy chọn và tải ảnh lại.'},400);
@@ -60,7 +61,7 @@ export function createCMSHandler({env=process.env,fetcher=globalThis.fetch,rateL
       return json({error:'Không tìm thấy yêu cầu.'},404);
     }finally{api.disconnect();}
   }catch(error){
-    if(error.message==='BODY_SIZE')return json({error:'Nội dung quá lớn. Hãy giảm kích thước ảnh hoặc chia nhỏ lần tải.'},413);
+    if(error.message==='BODY_SIZE')return json({error:route==='publish'?'Nội dung vượt giới hạn 10 MB cho một lần lưu. Hãy giảm phần quá dài hoặc liên hệ người quản lý website.':'Ảnh hoặc yêu cầu gửi lên quá lớn. Hãy chọn tệp nhỏ hơn.'},413);
     if(error.message==='BAD_BODY')return json({error:'Dữ liệu gửi lên không hợp lệ.'},400);
     if(/thay đổi ở nơi khác/.test(error.message))return json({error:error.message},409);
     if(/GitHub|quyền truy cập|Khóa truy cập/.test(error.message))return json({error:'Chưa truy cập được kho nội dung. Vui lòng liên hệ người quản lý để kiểm tra kết nối GitHub.'},502);

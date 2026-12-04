@@ -48,3 +48,10 @@ test('authenticated media and content publish as one GitHub commit without expos
  assert.equal(response.status,200);const result=await response.json();assert.equal(result.commit.sha,commit);assert.equal(result.sha,blob);assert.equal(finalTree.tree.length,2);assert.equal(finalTree.tree[1].sha,image);assert.equal(ref.force,false);assert(!JSON.stringify(result).includes(env.CMS_GITHUB_TOKEN));
  const other=await login(h);assert.equal((await h(request('publish',{method:'POST',cookie:other.cookie,csrf:other.csrf,body:{data,sha:old,uploads:[receipt]}}))).status,400);
 });
+test('publish accepts a growing CMS document and still rejects an oversized request',async()=>{
+ const h=handler(),s=await login(h),options={method:'POST',cookie:s.cookie,csrf:s.csrf};
+ const accepted=await h(request('publish',{...options,body:{data:{},padding:'x'.repeat(5_500_000)}}));
+ assert.equal(accepted.status,400);
+ const rejected=await h(request('publish',{...options,body:{data:{},padding:'x'.repeat(10*1024*1024)}}));
+ assert.equal(rejected.status,413);
+});
