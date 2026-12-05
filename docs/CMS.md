@@ -61,3 +61,11 @@ Thông báo **Đã lưu vào GitHub** chỉ xác nhận đã ghi nội dung. Git
 Mỗi lần lưu là một commit. Có thể xem lịch sử file `content/content.json` hoặc revert commit trong repo để khôi phục. Sau revert, workflow tự triển khai lại. Nếu chỉ lỗi mạng khi lưu, kiểm tra lịch sử commit trước khi thử lại; CMS vẫn giữ bản chưa lưu trong màn hình.
 
 Nếu workflow lỗi, mở tab Actions. Người quản lý repo có thể chạy lại workflow lỗi; nội dung đã lưu vẫn nằm trong GitHub. Không phải tạo lại bài.
+
+## Sắp xếp sản phẩm
+
+Trong mục **Sản phẩm**, dùng **Lên / Xuống** ở cột **Thứ tự**, sau đó bấm **Lưu thay đổi**. Thứ tự được áp dụng trên trang sản phẩm, các danh mục con và nhóm sản phẩm nổi bật (vẫn chỉ gồm các sản phẩm đã đánh dấu nổi bật). Bản nháp vẫn có vị trí trong trang quản trị nhưng không hiện ngoài website.
+
+Xóa từ khóa tìm kiếm và chọn **Tất cả trạng thái** trước khi sắp xếp. Thao tác đổi vị trí không sửa ngày hiển thị hoặc nội dung bài viết.
+
+Bản dùng thử GitHub Pages nằm tại `/admin-preview/`, không yêu cầu đăng nhập và chỉ dùng dữ liệu đã xuất bản. Các thao tác lưu chỉ có hiệu lực trong lần mở trang đó; không gọi API ghi dữ liệu thật. Tải lại trang để khôi phục. `/admin/` trên GitHub Pages vẫn chuyển tới CMS trên VPS.
