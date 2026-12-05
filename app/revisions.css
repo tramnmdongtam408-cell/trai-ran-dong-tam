@@ -46,29 +46,11 @@
 }
 @media(prefers-reduced-motion:reduce){.nx-site .nx-cover-photo,.nx-site .nx-cover-dot::before{transition:none}}
 .nx-video-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}.nx-video-player{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:12px;background:#163e2d}.nx-video-grid h3{font-size:18px;line-height:1.6;margin-top:16px}.nx-brand>span{white-space:nowrap;font-size:23px}
-/* Give the long Vietnamese navigation labels a dedicated, readable row. */
-.nx-nav-item>a{font-weight:500;transition:color .18s ease}
-.nx-nav-item>a:hover,.nx-nav-item.nx-current-section>a{color:#527438}
-.nx-subnav a{font-size:14px;line-height:1.65;padding:11px 12px}
-.nx-nav-item>button{border-radius:6px}
-.nx-nav-item>button:hover{background:#edf3e7}
-@media(min-width:1401px){
-html{scroll-padding-top:156px}
-.nx-header-inner{width:calc(100% - 64px);max-width:1680px;height:auto;min-height:136px;flex-wrap:wrap;gap:0 24px}
-.nx-header .nx-brand{margin-block:16px}
-.nx-header-actions{margin-left:auto;gap:10px}
-.nx-nav{order:3;flex:0 0 100%;justify-content:space-between;gap:12px;border-top:1px solid #163e2d12}
-.nx-nav-item{gap:5px;min-height:60px}
-.nx-nav-item>a{position:relative;font-size:16px;line-height:1.5;padding:18px 0;letter-spacing:-.2px}
-.nx-nav-item>a::after{content:'';position:absolute;left:0;right:0;bottom:8px;height:2px;border-radius:2px;background:#638247;opacity:0}
-.nx-nav-item>a[aria-current]::after,.nx-nav-item.nx-current-section>a::after{opacity:1}
-.nx-nav-item>button{padding:8px;min-width:30px;min-height:36px}
-.nx-nav-item>button svg{width:14px;height:14px}
-.nx-subnav{top:calc(100% - 2px);width:272px;padding:8px;border-radius:10px}
-.nx-nav-item:nth-last-child(-n+3)>.nx-subnav{left:auto;right:0}
-}
-@media(max-width:1400px){.nx-nav-item>a{font-size:16px;padding:16px 0}.nx-nav-item>button{min-width:44px;min-height:44px}.nx-subnav a{font-size:14px;padding:12px}}
-@media(prefers-reduced-motion:reduce){.nx-nav-item>a{transition:none}}
+/* Keep the original single-row header; enlarge navigation text only. */
+@media(min-width:1401px){.nx-header-inner{width:calc(100% - 48px);max-width:1680px;flex-wrap:nowrap;gap:18px}.nx-nav{gap:12px}.nx-nav-item>a{font-size:13px}.nx-header-actions{gap:8px}}
+@media(min-width:1700px){.nx-nav-item>a{font-size:14px}}
+@media(max-width:1400px){.nx-nav-item>a{font-size:16px}}
+.nx-subnav a{font-size:14px}
 @media(max-width:700px){.nx-video-grid{grid-template-columns:1fr}.nx-brand>span{font-size:18px}.nx-brand small{font-size:8px}}
 .nx-header .nx-brand{margin-right:12px}.nx-header .nx-brand-line{display:block;line-height:1.15}.nx-header .nx-brand>span{font-size:22px;letter-spacing:-.5px}.nx-header .nx-brand small{margin-top:4px}
 @media(max-width:600px){.nx-header .nx-brand>span{font-size:18px}.nx-header .nx-brand{margin-right:0}}
