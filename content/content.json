@@ -372,7 +372,7 @@
     {
       "id": "news-other",
       "path": "/tin-tuc/khac/",
-      "name": "Khác.",
+      "name": "Bài viết liên quan",
       "section": "news",
       "kind": "post"
     },
@@ -7459,7 +7459,7 @@
     {
       "id": "news-other",
       "path": "/tin-tuc/khac/",
-      "title": "Khác.",
+      "title": "Bài viết liên quan",
       "section": "news",
       "kind": "category",
       "categories": [],
