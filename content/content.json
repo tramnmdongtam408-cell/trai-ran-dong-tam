@@ -433,8 +433,9 @@
         "products-other"
       ],
       "section": "news",
-      "status": "published",
-      "date": "2026-12-07"
+      "status": "draft",
+      "date": "2026-12-07",
+      "deletedAt": "2026-12-07T03:57:44.564Z"
     },
     {
       "id": "entry-9f238b75-fb8f-475c-86d4-db1e68d6f0eb",
