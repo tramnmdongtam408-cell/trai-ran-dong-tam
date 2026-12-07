@@ -76,9 +76,10 @@ const query=new URLSearchParams(location.search);
       const labels = { home: 'Trang chủ', page: 'Thông tin', post: 'Bài viết', category: 'Danh mục', animal: 'Thế giới động vật', product: 'Sản phẩm', utility: 'Tiện ích' };
       for (const record of matches.slice((current - 1) * pageSize, current * pageSize)) {
         const link = document.createElement('a');
-        link.href = record.path;
+        link.href = record.sourceUrl || record.path;
+        if(record.sourceUrl){link.target='_blank';link.rel='noopener noreferrer';}
         const kind = document.createElement('small');
-        kind.textContent = labels[record.kind] || 'Thông tin';
+        kind.textContent = record.sourceName ? 'Nguồn: '+record.sourceName : labels[record.kind] || 'Thông tin';
         const heading = document.createElement('h2');
         heading.textContent = record.title;
         const description = document.createElement('p');

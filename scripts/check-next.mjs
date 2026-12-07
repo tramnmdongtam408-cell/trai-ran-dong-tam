@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { load } from 'cheerio';
 import { entries,content } from '../lib/content.mjs';
 import { base } from '../lib/paths.mjs';
-const expected=['/',...entries.map(d=>d.path),'/tim-kiem/','/so-do-website/','/admin/','/admin-preview/'];
+const expected=['/',...entries.map(d=>d.path),'/tim-kiem/','/so-do-website/','/admin/','/admin-preview/','/admin-preview/news/'];
 const failures=[];
 for(const url of expected){
   const file=path.join('out',url,'index.html');

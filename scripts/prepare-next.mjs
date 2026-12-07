@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import {articleSource} from '../lib/article-source.mjs';
 import path from 'node:path';
 import { content, entries } from '../lib/content.mjs';
 import { base } from '../lib/paths.mjs';
@@ -9,7 +10,7 @@ for (const name of ['style.css','refinements.css','experience.css','garden.css',
   const target = path.join('generated/assets', name);
   fs.writeFileSync(target, text);
 }
-fs.writeFileSync('generated/search-index.json', JSON.stringify([{ path: base+'/', title: 'Trang chủ', kind: 'home', description: content.settings.description }, ...entries.map(d => ({ path: base + d.path, title: d.title, kind: d.kind, description: d.excerpt }))]));
+fs.writeFileSync('generated/search-index.json', JSON.stringify([{ path: base+'/', title: 'Trang chủ', kind: 'home', description: content.settings.description }, ...entries.map(d => ({ path: base + d.path, ...(articleSource(d)?{sourceUrl:articleSource(d).url,sourceName:articleSource(d).name}:{}), title: d.title, kind: d.kind, description: d.excerpt }))]));
 fs.writeFileSync('generated/cms-index.json', JSON.stringify({ ...content, documents: entries }));
 const media=[];
 function scan(dir) { for(const item of fs.readdirSync(dir,{withFileTypes:true})) { const file=path.join(dir,item.name); if(item.isDirectory())scan(file);else if(/\.(webp|png|jpe?g|avif)$/i.test(item.name))media.push({path:'/'+file.replaceAll('\\','/').replace(/^public\//,''),name:item.name}); } }

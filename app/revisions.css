@@ -55,3 +55,4 @@
 .nx-header .nx-brand{margin-right:12px}.nx-header .nx-brand-line{display:block;line-height:1.15}.nx-header .nx-brand>span{font-size:22px;letter-spacing:-.5px}.nx-header .nx-brand small{margin-top:4px}
 @media(max-width:600px){.nx-header .nx-brand>span{font-size:18px}.nx-header .nx-brand{margin-right:0}}
 .nx-video-source{display:inline-flex;margin-top:10px;color:#316443;text-decoration:underline;font-size:13px}.content-card>.nx-video-player{border-radius:12px 12px 0 0}.content-card>.nx-video-source{margin-left:18px}
+.nx-source-credit{font-size:12px;line-height:1.7;color:#56694d;margin:10px 0 0}.nx-article-source{border:1px solid #d7e2ce;border-left:3px solid #5c7a42;border-radius:8px;padding:20px 24px;background:#f0f5eb;line-height:1.8}.nx-article-source p{margin:0 0 8px}.nx-article-source a{color:#24533c;text-decoration:underline;text-underline-offset:4px;font-weight:500}

@@ -69,3 +69,11 @@ Trong mục **Sản phẩm**, dùng **Lên / Xuống** ở cột **Thứ tự**,
 Xóa từ khóa tìm kiếm và chọn **Tất cả trạng thái** trước khi sắp xếp. Thao tác đổi vị trí không sửa ngày hiển thị hoặc nội dung bài viết.
 
 Bản dùng thử GitHub Pages nằm tại `/admin-preview/`, không yêu cầu đăng nhập và chỉ dùng dữ liệu đã xuất bản. Các thao tác lưu chỉ có hiệu lực trong lần mở trang đó; không gọi API ghi dữ liệu thật. Tải lại trang để khôi phục. `/admin/` trên GitHub Pages vẫn chuyển tới CMS trên VPS.
+
+## Tin dẫn nguồn từ website khác
+
+Khi tạo hoặc sửa Tin tức, nhập **Liên kết bài gốc** (HTTPS) và **Tên báo / website nguồn** trong khối **Nguồn bài viết**. Nếu không nhập tên, website dùng tên miền. Bạn vẫn nhập tiêu đề, ảnh đại diện và giới thiệu ngắn; không cần chép nội dung bài gốc.
+
+Thẻ tin trên trang chủ, danh sách tin và kết quả tìm kiếm hiện tên nguồn; bấm ảnh hoặc tiêu đề sẽ mở bài gốc ở tab mới. Đường dẫn bài nội bộ vẫn tồn tại và hiển thị nguồn cùng nút **Đọc bài gốc**. Xóa link nguồn để trở lại bài viết thông thường.
+
+Dùng **Xem thử thẻ tin** ngay trong form để kiểm tra đường dẫn trước khi lưu. Trang `/admin-preview/news/` trên GitHub là bản dùng thử, không ghi dữ liệu lên website thật.

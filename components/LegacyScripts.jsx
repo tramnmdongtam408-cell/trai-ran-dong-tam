@@ -6,7 +6,7 @@ export default function LegacyScripts() {
     if (window.__dongTamContentLoaded) return;
     window.__dongTamContentLoaded = true;
     for (const file of ['legacy-content.js','garden.js']) {
-      const script = document.createElement('script'); script.src=siteUrl('/assets/'+file+'?v=structure3'); script.async=false; document.body.append(script);
+      const script = document.createElement('script'); script.src=siteUrl('/assets/'+file+'?v=source1'); script.async=false; document.body.append(script);
     }
   }, []);
   return null;
