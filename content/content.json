@@ -394,6 +394,21 @@
   ],
   "documents": [
     {
+      "id": "entry-78f43286-c024-4d04-9380-8f409033820f",
+      "path": "/san-pham/noi-dung-moi-33820f/",
+      "title": "Chương trình tham gia thể dục thể thao",
+      "kind": "product",
+      "excerpt": "",
+      "body": "<p></p>",
+      "image": "/assets/images/uploads/tt-43839493.webp",
+      "categories": [
+        "products-other"
+      ],
+      "section": "products",
+      "status": "published",
+      "date": "2026-12-07"
+    },
+    {
       "id": "entry-e80a5edc-1a5a-4629-b9dd-41deec1a29e1",
       "path": "/san-pham/noi-dung-moi-1a29e1/",
       "title": ".",
