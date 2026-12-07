@@ -390,14 +390,6 @@
       "kind": "post",
       "section": "about",
       "parentId": "about-organization"
-    },
-    {
-      "id": "entry-3e6fcebc-af9d-4c7b-bd9a-637da9e5023d",
-      "name": "Bài viết liên quan",
-      "path": "/category/danh-muc-e5023d/",
-      "kind": "post",
-      "section": "news",
-      "parentId": ""
     }
   ],
   "documents": [
@@ -411,9 +403,10 @@
       "image": "",
       "categories": [],
       "section": "news",
-      "status": "published",
+      "status": "draft",
       "date": "2026-12-07",
-      "parentId": ""
+      "parentId": "",
+      "deletedAt": "2026-12-07T07:17:17.825Z"
     },
     {
       "id": "entry-8fb3dbae-5a8a-4195-a554-1304aa522fa9",
