@@ -1,6 +1,7 @@
 'use client';
 import { useState, useRef, useEffect } from 'react';
 import Icon from './Icon';
+import PreviewRedirect from './PreviewRedirect';
 import SocialIcon from './SocialIcon';
 import { siteUrl } from '../lib/paths.mjs';
 import { socialDefaults } from '../lib/structure.mjs';
@@ -25,7 +26,7 @@ export default function SiteShell({ settings, navigation, logo, path, activeSect
     return () => { document.removeEventListener('click', close); document.removeEventListener('keydown', close); };
   }, []);
   const telephone = 'tel:+' + settings.phone.replace(/\D/g, '').replace(/^0/, '84');
-  return <div className="nx-site">
+  return <div className="nx-site"><PreviewRedirect path={path}/>
     <a href="#main" className="skip-link">Chuyển đến nội dung</a>
     <div className="nx-utility"><div className="nx-container"><span><Icon name="leaf" /> Nơi thiên nhiên gặp gỡ tri thức</span><a href={siteUrl('/contact/')}><Icon name="pin" /> {settings.location}</a><a href={telephone}>{settings.phone}</a></div></div>
     <header className="nx-header"><div className="nx-container nx-header-inner">

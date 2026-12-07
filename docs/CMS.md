@@ -68,7 +68,7 @@ Trong mục **Sản phẩm**, dùng **Lên / Xuống** ở cột **Thứ tự**,
 
 Xóa từ khóa tìm kiếm và chọn **Tất cả trạng thái** trước khi sắp xếp. Thao tác đổi vị trí không sửa ngày hiển thị hoặc nội dung bài viết.
 
-Bản dùng thử GitHub Pages nằm tại `/admin-preview/`, không yêu cầu đăng nhập và chỉ dùng dữ liệu đã xuất bản. Các thao tác lưu chỉ có hiệu lực trong lần mở trang đó; không gọi API ghi dữ liệu thật. Tải lại trang để khôi phục. `/admin/` trên GitHub Pages vẫn chuyển tới CMS trên VPS.
+Bản dùng thử GitHub Pages nằm tại `/admin-preview/`, không yêu cầu đăng nhập và chỉ dùng dữ liệu đã xuất bản. Dữ liệu thử và ảnh được giữ trong IndexedDB trên trình duyệt; không gọi API ghi dữ liệu thật. Dùng “Khôi phục dữ liệu dùng thử” để xóa dữ liệu thử và trở về bản ban đầu. `/admin/` trên GitHub Pages vẫn chuyển tới CMS trên VPS.
 
 ## Tin dẫn nguồn từ website khác
 
@@ -77,3 +77,11 @@ Khi tạo hoặc sửa Tin tức, nhập **Liên kết bài gốc** (HTTPS) và 
 Thẻ tin trên trang chủ, danh sách tin và kết quả tìm kiếm hiện tên nguồn; bấm ảnh hoặc tiêu đề sẽ mở bài gốc ở tab mới. Đường dẫn bài nội bộ vẫn tồn tại và hiển thị nguồn cùng nút **Đọc bài gốc**. Xóa link nguồn để trở lại bài viết thông thường.
 
 Dùng **Xem thử thẻ tin** ngay trong form để kiểm tra đường dẫn trước khi lưu. Trang `/admin-preview/news/` trên GitHub là bản dùng thử, không ghi dữ liệu lên website thật.
+
+## Xem website bằng dữ liệu dùng thử
+
+Trong `/admin-preview/news/`, tạo hoặc sửa tin, chọn **Xuất bản**, rồi bấm **Lưu thay đổi**. Bấm **Xem website dùng thử** để mở `/website-preview/` bằng dữ liệu vừa lưu. Bản nháp không hiện ngoài website. Trang chủ, danh mục, tìm kiếm, thứ tự sản phẩm và chi tiết bài dùng chung dữ liệu này; thẻ tin dẫn nguồn vẫn mở bài gốc ở tab mới.
+
+Dữ liệu và ảnh dùng thử lưu trên chính trình duyệt, còn sau khi tải lại và đồng bộ giữa các tab cùng trình duyệt/origin. Không chia sẻ sang thiết bị hoặc trình duyệt khác. Website dùng thử đang mở sẽ nhận các lần lưu tiếp theo. Trên GitHub Pages, mở đường dẫn website thông thường khi đã có dữ liệu thử cũng sẽ chuyển sang chế độ xem này.
+
+Nút **Khôi phục dữ liệu dùng thử** trở về bộ dữ liệu ban đầu. Các thao tác trên bản dùng thử không xuất bản bài, ảnh hoặc thay đổi lên GitHub/VPS.
