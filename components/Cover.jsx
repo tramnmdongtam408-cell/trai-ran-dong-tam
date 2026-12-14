@@ -1,4 +1,5 @@
 'use client';
+import OpeningHours from './OpeningHours';
 import { useEffect, useRef, useState } from 'react';
 import Icon from './Icon';
 import { siteUrl } from '../lib/paths.mjs';
@@ -20,6 +21,6 @@ export default function Cover({ settings }) {
     <h1 className="sr-only">Trại rắn Đồng Tâm</h1>
     <div className="nx-banner-stage"><div className="nx-cover-photos">{slides.map((slide,i)=><picture key={i} className={i===current?'nx-cover-photo nx-active':'nx-cover-photo'} aria-hidden={i!==current}><source media="(max-width: 760px)" srcSet={siteUrl(slide.mobile || slide.image)} /><img src={siteUrl(slide.image)} alt={slide.caption || 'Khung cảnh Trại rắn Đồng Tâm'} width="1600" height="900" fetchPriority={i===0?'high':'low'} /></picture>)}</div></div>
     <div className="nx-cover-controls" aria-label="Điều khiển ảnh bìa"><div className="nx-cover-dots">{slides.map((slide,i)=><button type="button" key={i} onClick={()=>setCurrent(i)} aria-label={'Xem ảnh bìa '+(i+1)} aria-pressed={i===current} className="nx-cover-dot"/>)}</div>{slides.length>1&&<button type="button" className="nx-cover-pause" aria-label={paused?'Tiếp tục chuyển ảnh bìa':'Dừng chuyển ảnh bìa'} aria-pressed={paused} onClick={()=>setPaused(!paused)}>{paused?'▶':'Ⅱ'}</button>}</div>
-    <div className="nx-container nx-visit-ribbon"><div><Icon name="clock" /><span><small>Thời gian mở cửa</small><strong>{settings.hours}</strong></span></div><a href={siteUrl('/bang-gia-dich-vu/')}><Icon name="leaf" /><span><small>Dành cho mọi hành trình</small><strong>Thông tin vé & dịch vụ</strong></span><Icon name="diagonal" /></a><a href={siteUrl('/contact/#len-lich')}><Icon name="pin" /><span><small>Gia đình, trường học & đoàn</small><strong>Cùng lên lịch chuyến đi</strong></span><Icon name="diagonal" /></a></div>
+    <div className="nx-container nx-visit-ribbon"><div><Icon name="clock" /><span><small>Thời gian mở cửa</small><OpeningHours hours={settings.hours} /></span></div><a href={siteUrl('/bang-gia-dich-vu/')}><Icon name="leaf" /><span><small>Dành cho mọi hành trình</small><strong>Thông tin vé & dịch vụ</strong></span><Icon name="diagonal" /></a><a href={siteUrl('/contact/#len-lich')}><Icon name="pin" /><span><small>Gia đình, trường học & đoàn</small><strong>Cùng lên lịch chuyến đi</strong></span><Icon name="diagonal" /></a></div>
   </section>;
 }
