@@ -387,6 +387,21 @@
   ],
   "documents": [
     {
+      "id": "entry-b7c9ee03-cde5-41e6-bbcd-862ffe450dba",
+      "path": "/nghien-cuu-khoa-hoc/noi-dung-moi-450dba/",
+      "title": "Một số hình ảnh bên trong nhà xưởng",
+      "kind": "post",
+      "excerpt": "",
+      "body": "<p></p><img src=\"/assets/images/uploads/img-0605-f4a94061.webp\" alt=\"IMG_0605.JPG\"><img src=\"/assets/images/uploads/img-0607-cf547800.webp\" alt=\"IMG_0607.JPG\"><img src=\"/assets/images/uploads/img-0617-698008c2.webp\" alt=\"IMG_0617.JPG\"><img src=\"/assets/images/uploads/img-0645-eb341589.webp\" alt=\"IMG_0645.JPG\"><img src=\"/assets/images/uploads/img-0650-762d4fc8.webp\" alt=\"IMG_0650.JPG\"><img src=\"/assets/images/uploads/img-0591-a633cebc.webp\" alt=\"IMG_0591.JPG\">",
+      "image": "/assets/images/uploads/img-0598-5d8f2b06.webp",
+      "categories": [
+        "research-factory"
+      ],
+      "section": "research",
+      "status": "published",
+      "date": "2026-12-30"
+    },
+    {
       "id": "entry-390e0b59-1c13-4580-8bbe-96b3230cd42f",
       "path": "/nghien-cuu-khoa-hoc/noi-dung-moi-0cd42f/",
       "title": " Quy trình sản xuất kem bôi da Cobratofor",
